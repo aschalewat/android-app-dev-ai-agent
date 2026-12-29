@@ -14,12 +14,12 @@ style:
     excludes: ['**/test/**', '**/androidTest/**', '**/designsystem/**']
   MaxLineLength:
     maxLineLength: 140
-  UnsafeCallOnNullableType:
-    active: true
 naming:
   FunctionNaming:
     ignoreAnnotated: ['Composable']
     excludes: ['**/test/**', '**/androidTest/**']
 potential-bugs:
   UnsafeCast:
+    active: true
+  UnsafeCallOnNullableType:
     active: true

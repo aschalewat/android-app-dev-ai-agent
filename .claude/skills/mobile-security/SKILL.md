@@ -1,9 +1,9 @@
 ---
-name: android-security
+name: mobile-security
 description: Review/implement Android security per OWASP MASVS. Use when: Security review or secure feature work.
 ---
 
-# android-security
+# mobile-security
 
 ## Description
 Review/implement Android security per OWASP MASVS.

@@ -1,6 +1,6 @@
 # Production Android template
 
-Multi-module Clean Architecture app (app, core/*, feature/*, data, domain, build-logic), derived from `examples/sample-android-app`, which is the same code after the framework implemented a feature (email/password authentication) through the full lifecycle.
+Multi-module Clean Architecture app (app, core/*, feature/*, data, domain, build-logic), derived from `examples/sample-android-app`, which is the same code plus lifecycle documents; see that example's feature report for exactly how it was produced.
 
 ## Use it
 `/android-init MyApp production` (or copy manually), then:

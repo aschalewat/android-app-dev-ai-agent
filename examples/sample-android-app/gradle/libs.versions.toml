@@ -4,7 +4,7 @@
 agp = "8.13.2"                 # UNVERIFIED
 kotlin = "2.5.0"               # VERIFIED (Maven Central)
 ksp = "2.3.16"                 # VERIFIED
-hilt = "2.61"                  # VERIFIED
+hilt = "2.58"                  # Hilt >=2.59 requires AGP 9; 2.58 listed on Maven Central, AGP/KSP/Kotlin combination UNVERIFIED
 composeBom = "2025.12.00"      # UNVERIFIED
 coreKtx = "1.17.0"             # UNVERIFIED
 activityCompose = "1.12.0"     # UNVERIFIED

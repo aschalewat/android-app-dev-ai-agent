@@ -19,4 +19,4 @@ Rules: `.claude/rules/testing.md`. Every acceptance criterion maps to a test (tr
 Reports state `NOT RUN` when no result files exist.
 
 ## Sample feature status
-See `examples/sample-android-app/docs/reports/feature-report-authentication.md` for exactly which tests ran.
+Actual results of the last run: examples/sample-android-app/docs/reports/feature-report-authentication.md.

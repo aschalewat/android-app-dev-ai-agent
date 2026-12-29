@@ -3,6 +3,7 @@ package com.example.sample.data.auth.local
 import android.content.Context
 import android.util.Base64
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.sample.core.security.KeystoreCipher
@@ -12,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -28,7 +30,7 @@ internal class KeystoreTokenStore @Inject constructor(
     @Serializable
     private data class Payload(val userId: String, val email: String, val accessToken: String, val refreshToken: String)
 
-    override val auth: Flow<StoredAuth?> = context.authStore.data.map { prefs ->
+    override val auth: Flow<StoredAuth?> = context.authStore.data.catch { emit(emptyPreferences()) }.map { prefs ->
         prefs[KEY]?.let { encoded ->
             runCatching {
                 val p = Json.decodeFromString<Payload>(cipher.decrypt(Base64.decode(encoded, Base64.NO_WRAP)).decodeToString())

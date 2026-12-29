@@ -108,6 +108,19 @@ class AuthRepositoryImplTest {
         assertNull(repo.session.first())
     }
 
+    @Test fun logout_sendsBearerToken_andClearsLocalFirst() = runTest {
+        store.save(StoredAuth("u1", "a@b.co", "ACCESS", "r"))
+        server.enqueue(MockResponse().setResponseCode(204))
+        repo.logout()
+        assertEquals("Bearer ACCESS", server.takeRequest().getHeader("Authorization"))
+        assertNull(store.state.value)
+    }
+
+    @Test fun logout_withoutStoredSession_makesNoRequest() = runTest {
+        repo.logout()
+        assertEquals(0, server.requestCount)
+    }
+
     @Test fun logout_clearsStoreWhenOffline() = runTest {
         store.save(StoredAuth("u1", "a@b.co", "a", "r"))
         server.shutdown()

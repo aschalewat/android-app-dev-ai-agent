@@ -7,7 +7,7 @@ Skills live in `.claude/skills/<name>/SKILL.md` with supporting material in `ref
 | `accessibility` | Make Android UIs accessible (TalkBack, contrast, scaling). | `references/checklist.md` |
 | `android-project-initialisation` | Scaffold a new Android project from the framework templates with verified environment. | `references/scaffold-checklist.md` |
 | `android-release-management` | Prepare signed releases, versioning and Play documentation. | `references/play-checklist.md` |
-| `android-security` | Review/implement Android security per OWASP MASVS. | `references/grep-checks.md` |
+| `mobile-security` | Review/implement Android security per OWASP MASVS. | `references/grep-checks.md` |
 | `authentication-implementation` | Implement email/password and token-based auth securely. | `references/auth-flow.md` |
 | `cicd-implementation` | Implement GitHub Actions / GitLab CI pipelines for Android. | `references/pipeline-notes.md` |
 | `clean-architecture` | Apply layered architecture with enforceable dependency rules. | `references/layer-checks.md` |

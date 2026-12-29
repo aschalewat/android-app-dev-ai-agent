@@ -17,6 +17,7 @@ internal val Project.libs get() = extensions.getByType<VersionCatalogsExtension>
 internal fun Project.configureAndroid(ext: CommonExtension<*, *, *, *, *, *>) {
     ext.compileSdk = COMPILE_SDK
     ext.defaultConfig.minSdk = MIN_SDK
+    ext.defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     ext.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     ext.compileOptions.targetCompatibility = JavaVersion.VERSION_17
     ext.lint.warningsAsErrors = true
@@ -47,6 +48,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             configureAndroid(this)
             defaultConfig.targetSdk = COMPILE_SDK
         }
+        dependencies { add("testImplementation", libs.findLibrary("junit").get()) }
     }
 }
 

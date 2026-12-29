@@ -38,7 +38,7 @@ Tests; docs/testing/<feature>-test-plan.md with traceability (US-nnn -> test); r
 1. Build a traceability matrix from acceptance criteria to tests.
 2. Review existing tests for gaps (error, empty, offline, rotation, process death).
 3. Write missing tests: MockK + Turbine + coroutines-test for logic; Compose UI tests for screens; Room in-memory tests.
-4. Run ./gradlew testDebugUnitTest (and connected tests only if a device/emulator exists).
+4. Run ./gradlew test (and connected tests only if a device/emulator exists).
 5. Report pass/fail counts verbatim; list tests NOT RUN and why.
 
 ## 10. Quality gates

@@ -8,6 +8,7 @@ import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
@@ -36,15 +37,17 @@ internal class AuthRepositoryImpl @Inject constructor(
     }
 
     override suspend fun logout() {
-        // Best-effort server-side revoke; local credentials are ALWAYS cleared, even if the call fails or we are cancelled.
+        // 1) Capture the token, 2) ALWAYS erase local credentials first (works offline, survives cancellation),
+        // 3) best-effort server-side revoke with the captured token.
+        val token = runCatching { store.auth.first()?.accessToken }.getOrNull()
+        withContext(NonCancellable) { store.clear() }
+        if (token == null) return
         try {
-            api.logout()
+            api.logout("Bearer $token")
         } catch (e: CancellationException) {
-            withContext(NonCancellable) { store.clear() }
             throw e
         } catch (_: Exception) {
-            // ignored on purpose: offline logout must still succeed locally
+            // ignored on purpose: the local session is already gone; a failed revoke is retried by token expiry server-side
         }
-        withContext(NonCancellable) { store.clear() }
     }
 }

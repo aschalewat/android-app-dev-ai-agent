@@ -6,7 +6,7 @@ Policy: verify against official sources before pinning. Date of check: 2026-12-2
 |---|---|---|---|
 | Kotlin | 2.5.0 | Maven Central metadata | verified (latest stable) |
 | KSP plugin | 2.3.16 | Maven Central | verified |
-| Hilt | 2.61 | Maven Central | verified |
+| Hilt | 2.58 | exists on Maven Central; chosen because 2.59+ needs AGP 9; combination with AGP 8.13/KSP/Kotlin 2.5 not build-tested | partially verified |
 | kotlinx.coroutines | 1.11.0 | Maven Central (1.12.0-rc01 exists, skipped) | verified |
 | kotlinx.serialization | 1.13.0 | Maven Central | verified |
 | Retrofit | 3.0.0 | Maven Central | verified |

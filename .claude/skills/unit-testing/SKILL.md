@@ -18,7 +18,7 @@ Class under test, acceptance criteria.
 1. List behaviours and edge cases.
 2. Use fakes for repositories; MockK for boundaries.
 3. `runTest` with injected TestDispatcher; Turbine for Flow.
-4. Run ./gradlew testDebugUnitTest.
+4. Run ./gradlew test.
 
 ## Technical standards
 AAA, one behaviour per test, no sleeps.

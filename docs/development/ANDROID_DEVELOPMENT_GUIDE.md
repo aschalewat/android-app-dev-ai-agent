@@ -13,7 +13,7 @@
 - Hilt for DI; convention plugins in `build-logic` keep module build files tiny.
 
 ## Worked example
-`examples/sample-android-app` implements email/password authentication: `domain` (use cases, validator), `data/auth` (Retrofit + `TokenStore`), `core:security` (AES-GCM Keystore cipher), `feature:authentication` (Compose + ViewModel), session-driven navigation in `app`. Artifacts of the lifecycle run are in `examples/sample-android-app/docs/`.
+`examples/sample-android-app` implements email/password authentication: `domain` (use cases, validator), `data/auth` (Retrofit + `TokenStore`), `core:security` (AES-GCM Keystore cipher), `feature:authentication` (Compose + ViewModel), session-driven navigation in `app`. Lifecycle documents and independent reviews are in `examples/sample-android-app/docs/`; read `docs/reports/feature-report-authentication.md` there for what was and was not run.
 
 ## Environment variants
 Flavors `dev|staging|prod` set `API_BASE_URL` (placeholder `.invalid` hosts). Signing uses env vars only.

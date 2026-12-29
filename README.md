@@ -26,7 +26,7 @@ Prerequisites: Claude Code, Git, JDK 17+, `jq` or Python 3 (hooks), Android SDK 
 | `.claude/hooks` | PreToolUse/PostToolUse/UserPromptSubmit/Stop/SessionStart/Notification |
 | `config/` | MCP, security baseline, environment examples |
 | `templates/` | `basic-android`, `production-android` |
-| `examples/sample-android-app` | Auth feature built through the framework, with lifecycle docs |
+| `examples/sample-android-app` | Authentication sample written by the framework-building session (not a live orchestrator run), with lifecycle docs and independent reviews |
 | `scripts/` | setup, validation, quality, tests, builds, reports (`.sh` + `.ps1`) |
 | `ci-cd/` | GitHub Actions and GitLab CI templates |
 | `docs/` | Architecture, agents, hooks, MCP, security, testing, deployment, ... ([index](docs/README.md)) |
@@ -44,7 +44,7 @@ Key rules: subagents cannot spawn subagents, so the orchestrator is the main-thr
 ## Validate the framework
 ```bash
 ./scripts/validate-claude-config.sh   # structure, frontmatter, references
-./scripts/test-hooks.sh               # 31 hook cases
+./scripts/test-hooks.sh               # 37 hook cases
 (cd examples/sample-android-app/verification/jvm-subset && gradle test)   # domain + data/auth on plain JVM
 ```
 

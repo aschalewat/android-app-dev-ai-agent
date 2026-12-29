@@ -28,7 +28,7 @@ Commands are Markdown files in `.claude/commands/`; type `/` in Claude Code to d
 ```
 /android-feature Add user authentication using email and password
 ```
-Runs: requirements (product-analyst) → architecture + UI spec in parallel → backend + developer → QA + security in parallel → independent code review → remediation loop → feature report. See `examples/sample-android-app/docs/` for the output of this run.
+Runs: requirements (product-analyst) → architecture + UI spec in parallel → backend + developer → QA + security in parallel → independent code review → remediation loop → feature report. The sample in `examples/sample-android-app/docs/` was NOT produced by a live `/android-feature` run (the Claude CLI was not authenticated in the build sandbox); its feature report states what was done by whom.
 
 ## Notes
 - Commands never publish releases; `/android-release` stops before upload and requires human approval for signed builds.

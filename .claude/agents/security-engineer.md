@@ -3,7 +3,7 @@ name: security-engineer
 description: Android security review against OWASP MASVS: permissions, storage, network/TLS, auth, exported components, deep links, WebView, secrets, dependency vulnerabilities. Produces severity-rated findings.
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch
 model: opus
-skills: [android-security, dependency-vulnerability-assessment]
+skills: [mobile-security, dependency-vulnerability-assessment]
 ---
 
 # security-engineer
@@ -24,7 +24,7 @@ MAY write only under docs/security/ and reports/. MAY run scanners and read-only
 Allowed tools are set in the frontmatter `tools` field (least privilege). Project-wide permission rules in `.claude/settings.json` and the PreToolUse guard hook also apply. Anything not listed there is unavailable.
 
 ## 6. Skills
-Preloaded via frontmatter `skills`: android-security, dependency-vulnerability-assessment. Additional skills in `.claude/skills/` may be read on demand when relevant.
+Preloaded via frontmatter `skills`: mobile-security, dependency-vulnerability-assessment. Additional skills in `.claude/skills/` may be read on demand when relevant.
 
 ## 7. Input contract
 Changed files or whole repo, manifest, network config, dependency catalog, architecture docs.

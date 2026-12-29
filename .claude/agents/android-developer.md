@@ -38,7 +38,7 @@ Source code and unit tests on the working branch; docs/handoffs/NN-development-a
 1. Read brief, design, relevant rules; inspect neighbouring code for conventions.
 2. Implement domain first, then data, then presentation, then DI wiring and navigation.
 3. Write unit tests for use cases/ViewModels/mappers alongside code.
-4. Run: ./gradlew ktlintFormat detekt testDebugUnitTest (module scoped where possible).
+4. Run: ./gradlew ktlintFormat detekt test (module scoped where possible).
 5. Fix failures; do not weaken tests or lint config to pass.
 6. Write the handoff with actual command output summaries.
 

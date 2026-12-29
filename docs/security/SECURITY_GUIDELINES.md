@@ -19,4 +19,4 @@ No cleartext, `allowBackup=false` + extraction rules, only launcher exported, R8
 `KEYSTORE_PATH/PASSWORD/KEY_ALIAS/KEY_PASSWORD` only as env vars/CI secrets. Keystores live outside the repo. If a secret is committed: rotate it first, then clean history (human operation).
 
 ## Limitations
-Hooks are heuristics; scans only count when run; certificate pinning is documented but not enabled by default (requires backend rotation plan). See `docs/security/security-assessment.md` for the assessment of this repository.
+Hooks are heuristics; scans only count when run; certificate pinning is documented but not enabled by default (requires backend rotation plan). See `docs/reviews/security-review-framework-and-sample.md` for the assessment of this repository.

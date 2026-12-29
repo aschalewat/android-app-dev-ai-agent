@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Shared helpers for Claude Code hooks. Hooks receive a JSON event on stdin.
-# Requires jq OR python3 to parse JSON. If neither exists, guard hooks warn and allow
-# (fail-open) so the framework stays usable; run scripts/validate-environment.sh to detect this.
+# Requires jq OR python3 to parse JSON. If neither exists, hooks cannot inspect events
+# and the guard fails CLOSED (blocks) so safety is never silently lost.
 
 HOOK_INPUT="$(cat || true)"
 
@@ -21,8 +21,9 @@ try:
 except Exception:
     pass' "$path" 2>/dev/null
   else
-    echo "hook: neither jq nor python3 found; guard disabled" >&2
-    return 0
+    # Fail CLOSED: without a JSON parser the guard cannot inspect the call.
+    echo "BLOCKED by hook: neither jq nor python3 is installed, so tool calls cannot be inspected. Install one (see docs/troubleshooting)." >&2
+    exit 2
   fi
 }
 

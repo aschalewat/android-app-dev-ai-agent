@@ -1,6 +1,6 @@
 # Hooks reference
 
-Configured in `.claude/settings.json`; scripts in `.claude/hooks/`. Each hook reads the event JSON on stdin (via `jq` or `python3`), exits **2** to block/feed back to Claude, **0** otherwise. If neither `jq` nor `python3` exists the guards print a warning and allow (fail-open); `scripts/validate-environment.*` reports it. On Windows, Claude Code runs hook commands through Git Bash, so Git for Windows is required.
+Configured in `.claude/settings.json`; scripts in `.claude/hooks/`. Each hook reads the event JSON on stdin (via `jq` or `python3`), exits **2** to block/feed back to Claude, **0** otherwise. If neither `jq` nor `python3` exists, hooks fail CLOSED (block with an install hint). On Windows, Claude Code runs hook commands through Git Bash, so Git for Windows is required.
 
 | Event | Script | Behaviour | Cost |
 |---|---|---|---|
@@ -18,6 +18,6 @@ Configured in `.claude/settings.json`; scripts in `.claude/hooks/`. Each hook re
 
 ## Install / enable / disable / test
 - Install: `chmod +x .claude/hooks/*.sh` (done by `scripts/setup.sh`). Windows: install Git for Windows.
-- Test: `./scripts/test-hooks.sh` (31 cases) and `./scripts/validate-claude-config.sh`.
+- Test: `./scripts/test-hooks.sh` (37 cases) and `./scripts/validate-claude-config.sh`.
 - Disable one hook temporarily: put an override in `.claude/settings.local.json`? Hooks merge across scopes and cannot be removed by local settings; instead edit `.claude/settings.json` (human only: the guard blocks agent edits) or run `claude --settings <file>` with a trimmed hooks block. To disable all hooks set `"disableAllHooks": true` in your **user or local** settings.
 - Pending-gate workflow: agents append lines like `qa: integration tests not run` to `.claude/state/pending-gates.txt`; clear the file when the gate is evidenced.

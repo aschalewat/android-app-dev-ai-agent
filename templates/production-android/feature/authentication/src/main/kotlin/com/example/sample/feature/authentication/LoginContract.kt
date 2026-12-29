@@ -15,11 +15,15 @@ data class LoginUiState(
     val formError: AppError? = null,
 ) {
     val canSubmit: Boolean get() = !isLoading
+
+    override fun toString(): String = "LoginUiState(email=$email, password=***, isLoading=$isLoading)"
 }
 
 sealed interface LoginEvent {
     data class EmailChanged(val value: String) : LoginEvent
-    data class PasswordChanged(val value: String) : LoginEvent
+    data class PasswordChanged(val value: String) : LoginEvent {
+        override fun toString(): String = "PasswordChanged(***)"
+    }
     data object TogglePasswordVisibility : LoginEvent
     data object Submit : LoginEvent
 }

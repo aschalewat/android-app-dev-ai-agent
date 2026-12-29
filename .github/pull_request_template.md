@@ -8,8 +8,8 @@
 <!-- e.g. android-developer, qa-engineer; list handoff files in docs/handoffs/ -->
 
 ## Evidence (paste real results; write NOT RUN with reason otherwise)
-- [ ] `./gradlew ktlintCheck detekt lintDebug`:
-- [ ] `./gradlew testDebugUnitTest`:
+- [ ] `./gradlew ktlintCheck detekt lint`:
+- [ ] `./gradlew test`:
 - [ ] UI/instrumented tests:
 - [ ] Security review (link) - no Critical/High open:
 - [ ] Independent code review (link) - verdict:

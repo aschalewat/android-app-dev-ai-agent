@@ -24,7 +24,7 @@ Deleting project data; modifying production secrets/config; changing release sig
 Architecture, Kotlin, Compose, MVVM, DI, persistence, API, errors, security, testing, performance, accessibility, git, docs, code review, release → `.claude/rules/*.md`.
 
 ## Build and check commands
-`./scripts/validate-environment.sh` · `./scripts/run-quality-checks.sh` · `./scripts/run-tests.sh` · `./scripts/build-debug.sh` · `./scripts/build-release.sh` (human approval). PowerShell equivalents: `scripts/*.ps1`. Gradle: `./gradlew ktlintCheck detekt lintDebug testDebugUnitTest assembleDebug`.
+`./scripts/validate-environment.sh` · `./scripts/run-quality-checks.sh` · `./scripts/run-tests.sh` · `./scripts/build-debug.sh` · `./scripts/build-release.sh` (human approval). PowerShell equivalents: `scripts/*.ps1`. Gradle: `./gradlew ktlintCheck detekt lint test assembleDebug`.
 
 ## Git
 Conventional Commits; branch `feature|fix|chore/<id>-<slug>`; PRs use `.github/pull_request_template.md`. See `.claude/rules/git-conventions.md`.
