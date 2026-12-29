@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Shared helpers for Claude Code hooks. Hooks receive a JSON event on stdin.
+# Requires jq OR python3 to parse JSON. If neither exists, guard hooks warn and allow
+# (fail-open) so the framework stays usable; run scripts/validate-environment.sh to detect this.
+
+HOOK_INPUT="$(cat || true)"
+
+json_get() { # json_get '.tool_input.command'
+  local path="$1"
+  if command -v jq >/dev/null 2>&1; then
+    printf '%s' "$HOOK_INPUT" | jq -r "$path // empty" 2>/dev/null
+  elif command -v python3 >/dev/null 2>&1; then
+    printf '%s' "$HOOK_INPUT" | python3 -I -c '
+import sys, json
+p = sys.argv[1].lstrip(".").split(".")
+try:
+    d = json.load(sys.stdin)
+    for k in p:
+        d = d.get(k) if isinstance(d, dict) else None
+    print("" if d is None else d)
+except Exception:
+    pass' "$path" 2>/dev/null
+  else
+    echo "hook: neither jq nor python3 found; guard disabled" >&2
+    return 0
+  fi
+}
+
+project_dir() { printf '%s' "${CLAUDE_PROJECT_DIR:-$(pwd)}"; }
+
+# Block the tool call: exit code 2 feeds stderr back to Claude.
+deny() { echo "BLOCKED by hook: $1" >&2; exit 2; }

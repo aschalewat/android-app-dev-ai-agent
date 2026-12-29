@@ -1,0 +1,15 @@
+# Copy to .github/workflows/security-scheduled.yml. Weekly dependency vulnerability scan (OSV).
+name: Security scan
+on:
+  schedule: [{ cron: "17 3 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  osv:
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2
+    with:
+      scan-args: |-
+        --recursive
+        ./

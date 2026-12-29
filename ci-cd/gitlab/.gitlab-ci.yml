@@ -1,0 +1,69 @@
+# Copy to the root of the Android project as .gitlab-ci.yml.
+# Secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) must be MASKED + PROTECTED CI/CD variables
+# available only to protected tags/branches. Publishing to Google Play is NOT automated.
+image: eclipse-temurin:17-jdk
+
+stages: [verify, test, security, build, release]
+
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  ANDROID_HOME: "/opt/android-sdk"
+  # Provide an image or before_script that installs the Android SDK; example below uses cmdline-tools.
+
+.android_setup: &android_setup
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq unzip curl >/dev/null
+    - mkdir -p "$ANDROID_HOME/cmdline-tools"
+    - echo "Install Android cmdline-tools here (pin version + checksum), then:"
+    - echo "yes | sdkmanager --licenses >/dev/null && sdkmanager 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0'"
+    - chmod +x gradlew
+  cache:
+    key: gradle
+    paths: [.gradle/wrapper, .gradle/caches]
+
+static_analysis:
+  stage: verify
+  <<: *android_setup
+  script: ./gradlew ktlintCheck detekt lintDebug --console=plain
+  artifacts: { when: always, expire_in: 1 week, paths: ["**/build/reports/"] }
+  rules: [{ if: '$CI_PIPELINE_SOURCE == "merge_request_event"' }, { if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH' }]
+
+unit_tests:
+  stage: test
+  <<: *android_setup
+  script: ./gradlew assembleDebug testDebugUnitTest --console=plain
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths: ["**/build/test-results/"]
+    reports: { junit: "**/build/test-results/**/TEST-*.xml" }
+  rules: [{ if: '$CI_PIPELINE_SOURCE == "merge_request_event"' }, { if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH' }]
+
+dependency_scanning:
+  stage: security
+  image: ghcr.io/google/osv-scanner:latest
+  script: osv-scanner --recursive . 
+  allow_failure: false
+  rules: [{ if: '$CI_PIPELINE_SOURCE == "merge_request_event"' }, { if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH' }]
+
+secret_detection:
+  stage: security
+  image: zricethezav/gitleaks:latest
+  script: gitleaks detect --source . --verbose
+  rules: [{ if: '$CI_PIPELINE_SOURCE == "merge_request_event"' }]
+
+release_build:
+  stage: build
+  <<: *android_setup
+  script:
+    - echo "$KEYSTORE_BASE64" | base64 -d > "$CI_BUILDS_DIR/release.jks"
+    - export KEYSTORE_PATH="$CI_BUILDS_DIR/release.jks"
+    - VERSION_NAME="${CI_COMMIT_TAG#v}" VERSION_CODE="$CI_PIPELINE_IID" ./gradlew bundleProdRelease assembleProdRelease --console=plain
+    - rm -f "$CI_BUILDS_DIR/release.jks"
+  artifacts:
+    expire_in: 30 days
+    paths: ["**/build/outputs/bundle/**/*.aab", "**/build/outputs/apk/**/*-release.apk", "**/build/outputs/mapping/**/mapping.txt"]
+  rules: [{ if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/', when: manual }]   # manual approval gate; tag must be protected
+
+# Intentionally no Google Play upload job. Add one only after your team approves, as `when: manual` on protected refs.

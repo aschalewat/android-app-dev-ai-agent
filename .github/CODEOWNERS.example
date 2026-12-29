@@ -1,0 +1,10 @@
+# Rename to .github/CODEOWNERS and replace the handles. Sensitive paths require human owner review.
+*                                   @your-org/android-leads
+/.claude/                           @your-org/framework-maintainers
+/.claude/hooks/                     @your-org/security
+/config/security/                   @your-org/security
+/ci-cd/                             @your-org/devops
+/.github/workflows/                 @your-org/devops
+**/build.gradle.kts                 @your-org/android-leads
+**/AndroidManifest.xml              @your-org/security
+**/network_security_config.xml      @your-org/security

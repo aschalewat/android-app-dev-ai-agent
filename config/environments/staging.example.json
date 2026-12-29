@@ -1,0 +1,1 @@
+{ "environment": "staging", "apiBaseUrl": "https://api.staging.example.invalid/", "debugLogging": true, "crashReporting": true }
