@@ -1,0 +1,1 @@
+{ "environment": "prod", "apiBaseUrl": "https://api.example.invalid/", "debugLogging": false, "crashReporting": true, "_note": "Example only. Real production configuration is human-managed and never committed here." }

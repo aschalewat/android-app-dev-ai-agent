@@ -1,0 +1,23 @@
+# Validates this framework repository itself (config structure + Android-free sample code on a plain JVM).
+name: Framework validation
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - name: Validate Claude Code configuration
+        run: ./scripts/validate-claude-config.sh
+      - name: Test hooks
+        run: ./scripts/test-hooks.sh
+      - name: Test Android-free sample code (domain + data/auth)
+        working-directory: examples/sample-android-app/verification/jvm-subset
+        run: gradle test --console=plain

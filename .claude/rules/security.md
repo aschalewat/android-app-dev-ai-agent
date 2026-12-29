@@ -1,0 +1,11 @@
+# Security (OWASP MASVS-aligned)
+- No secrets in source, Gradle files, resources or logs. Use env vars/CI secrets/`local.properties` (git-ignored).
+- Tokens and sensitive data: Android Keystore-backed encryption; never plain SharedPreferences/DataStore/files.
+- `android:exported` explicitly set; exported components protected with permissions and input validation; `allowBackup="false"` (or restrictive backup rules); `usesCleartextTraffic="false"` with `network_security_config`.
+- TLS only; consider certificate pinning for first-party APIs with a rotation plan (document in ADR).
+- WebView: JS disabled by default, no `addJavascriptInterface` on untrusted content, restrict file access, validate URLs.
+- Deep links: validate all parameters; no auth decisions based on link data alone.
+- Request the minimum permissions; justify each in docs.
+- Release builds: R8 minification on; debuggable=false.
+- Dependency vulnerabilities reviewed per release (`dependency-vulnerability-assessment` skill).
+- Signing keys are human-managed only.

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "agent": "android-orchestrator",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Glob",
+      "Grep",
+      "Bash(git status:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(./scripts/validate-environment.sh:*)",
+      "Bash(./scripts/validate-claude-config.sh:*)",
+      "Bash(./scripts/run-quality-checks.sh:*)",
+      "Bash(./scripts/run-tests.sh:*)",
+      "Bash(./scripts/build-debug.sh:*)",
+      "Bash(./scripts/generate-reports.sh:*)",
+      "Bash(adb devices:*)",
+      "Edit(docs/**)",
+      "Edit(reports/**)",
+      "Edit(examples/**)",
+      "Edit(templates/**)",
+      "Bash(git status)",
+      "Bash(git diff)",
+      "Bash(git log --oneline)",
+      "Bash(./gradlew tasks)",
+      "Bash(./gradlew assembleDebug)",
+      "Bash(./gradlew test)",
+      "Bash(./gradlew lint)",
+      "Bash(./gradlew detekt)",
+      "Bash(./gradlew ktlintCheck)",
+      "Bash(./gradlew ktlintFormat)",
+      "Read(./**)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(./gradlew assembleRelease:*)",
+      "Bash(./gradlew bundleRelease:*)",
+      "Bash(./scripts/build-release.sh:*)",
+      "Bash(./scripts/setup.sh:*)",
+      "Bash(./scripts/install-dependencies.sh:*)",
+      "Bash(adb install:*)",
+      "Bash(rm:*)",
+      "WebFetch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/keystore.properties)",
+      "Read(**/signing.properties)",
+      "Read(**/service-account*.json)",
+      "Read(./secrets/**)",
+      "Edit(./.env)",
+      "Edit(./.env.*)",
+      "Edit(**/*.jks)",
+      "Edit(**/*.keystore)",
+      "Edit(**/keystore.properties)",
+      "Edit(./config/environments/production*)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/hooks/**)",
+      "Bash(sudo:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm -rf:*)",
+      "Bash(./gradlew publish:*)",
+      "Bash(./gradlew publishBundle:*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.p12)",
+      "Read(**/*.pfx)",
+      "Bash(*publish*)",
+      "Bash(*--init-script*)",
+      "Bash(* -I *)",
+      "Bash(*--output=*)",
+      "Bash(git push origin +*)",
+      "Bash(git diff --no-index*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch --delete*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/user-prompt-submit.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-tool-guard.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/post-tool-check.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-gate.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/notify.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "enableAllProjectMcpServers": false
+}

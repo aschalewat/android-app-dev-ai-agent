@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew connectedDebugAndroidTest:*)"
+    ]
+  },
+  "env": {
+    "ANDROID_HOME": "/path/to/Android/Sdk"
+  },
+  "enabledMcpjsonServers": ["android-docs-context7", "github"]
+}

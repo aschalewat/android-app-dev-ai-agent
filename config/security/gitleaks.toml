@@ -1,0 +1,6 @@
+# Optional gitleaks config: extends the default ruleset.
+[extend]
+useDefault = true
+[allowlist]
+description = "documentation placeholders"
+paths = ['''docs/.*\.md''', '''config/environments/.*\.example\.json''']

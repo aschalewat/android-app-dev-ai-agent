@@ -1,0 +1,32 @@
+# Build outputs / caches
+.gradle/
+build/
+.cxx/
+*.apk
+*.aab
+!reports/.gitkeep
+# Local machine files
+local.properties
+.idea/
+*.iml
+.DS_Store
+# Secrets and signing material (never commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+.env
+.env.*
+!.env.example
+secrets/
+service-account*.json
+google-services.json.prod
+# Claude Code local state
+.claude/settings.local.json
+.claude/state/
+# Generated reports (keep the folder)
+reports/*
+!reports/.gitkeep
+!reports/README.md

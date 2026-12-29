@@ -1,0 +1,4 @@
+# Documentation index
+architecture/ · agents/ · development/ · configuration/ · mcp/ · commands/ · skills/ · hooks/ · testing/ · security/ · deployment/ · troubleshooting/ · decisions/ · onboarding/ · reports/ · [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md) · [PROGRESS.md](PROGRESS.md)
+
+Document map (requested names → files): SYSTEM_ARCHITECTURE → architecture/ · AGENT_ARCHITECTURE, AGENT_COLLABORATION → agents/ · ANDROID_DEVELOPMENT_GUIDE → development/ · CLAUDE_CODE_CONFIGURATION → configuration/ · MCP_SETUP_GUIDE → mcp/ · COMMAND_REFERENCE → commands/ · SKILLS_REFERENCE → skills/ · HOOKS_REFERENCE → hooks/ · SECURITY_GUIDELINES → security/ · TESTING_STRATEGY → testing/ · CI_CD_GUIDE → deployment/ · TROUBLESHOOTING → troubleshooting/ · README.md and CONTRIBUTING.md → repo root.
