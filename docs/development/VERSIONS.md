@@ -21,3 +21,7 @@ Policy: verify against official sources before pinning. Date of check: 2026-12-2
 | compileSdk/targetSdk 36 | 36 | not checked against current Play policy | **UNVERIFIED** |
 
 Run `./gradlew dependencyUpdates`-style checks or the Android Studio version-catalog assistant once with network access, then update this table. Compatibility matrices to check: AGP ↔ Gradle, Kotlin ↔ KSP ↔ Compose compiler plugin, Hilt ↔ KSP.
+
+## Update after network access to dl.google.com was granted (2026-12-29)
+Latest stable on Google Maven: AGP 9.5.3, Compose BOM 2026.12.00, Room 2.8.5, Navigation Compose 2.10.2, Hilt-Navigation-Compose 1.4.0, Lifecycle 2.11.1, Activity 1.13.1, DataStore 1.3.0, WorkManager 2.12.0, core-ktx 1.20.0.
+The catalogs still pin the older UNVERIFIED values on purpose: nothing has been build-tested, and AGP 9 changes the Kotlin plugin model (built-in Kotlin), so `build-logic/Conventions.kt` needs migrating. Recommended follow-up: move to AGP 9.x + Gradle 9.x + Hilt 2.61 together, update the BOM/AndroidX pins, install the Android SDK and run the full build.
